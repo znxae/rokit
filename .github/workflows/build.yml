@@ -1,0 +1,29 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    env:
+      # rust-toolchain.toml pins the Windows GNU host toolchain for local builds;
+      # here we test on Linux and cross-compile the Windows exe with mingw.
+      RUSTUP_TOOLCHAIN: stable
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg and mingw
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg gcc-mingw-w64-x86-64
+      - name: Rust toolchain
+        run: rustup toolchain install stable --profile minimal && rustup target add x86_64-pc-windows-gnu
+      - uses: Swatinem/rust-cache@v2
+      - name: Test
+        run: cargo test
+      - name: Build Windows exe
+        run: cargo build --release --target x86_64-pc-windows-gnu
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rokit-windows
+          path: target/x86_64-pc-windows-gnu/release/rokit.exe
