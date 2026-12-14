@@ -391,7 +391,14 @@ impl App {
         let batch: Vec<(usize, Vec<String>)> = self.dl_jobs[first..]
             .iter()
             .enumerate()
-            .map(|(k, j)| (first + k, download::build_dl_args(&j.url, &self.dl_dir, &self.dl)))
+            .map(|(k, j)| {
+                let mut args = download::build_dl_args(&j.url, &self.dl_dir, &self.dl);
+                // Let yt-dlp merge and convert with the ffmpeg that ships with rokit.
+                if let Some(dir) = proc::bundled_ffmpeg_dir() {
+                    args.splice(0..0, ["--ffmpeg-location".to_string(), dir.to_string_lossy().into_owned()]);
+                }
+                (first + k, args)
+            })
             .collect();
         self.dl_working = true;
         self.dl_runner.reset();

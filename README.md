@@ -64,12 +64,16 @@ Click **Theme** in the top right corner. Four original styles, each in light and
 ![Glass dark](docs/convert-glass-dark.png)
 ![Apple-style light](docs/convert-apple-light.png)
 
-## Requirements
+## Download for Windows
+
+Get `Rokit-<version>-win64.zip` from the [Releases](https://github.com/znxae/rokit/releases) page, unzip it anywhere and run `Rokit.exe`. The zip includes ffmpeg, ffprobe and yt-dlp in its `bin` folder, so nothing else needs installing. The exe is not code-signed, so Windows SmartScreen may warn the first time (More info → Run anyway). See `THIRD_PARTY_NOTICES.md` for the bundled tools' licenses.
+
+## Requirements (when building it yourself)
 
 - `ffmpeg` and `ffprobe` on PATH, for Convert. Windows: `winget install Gyan.FFmpeg`. macOS: `brew install ffmpeg`.
 - `yt-dlp` on PATH, for Download (not bundled). Windows: `winget install yt-dlp.yt-dlp`. macOS: `brew install yt-dlp`. Elsewhere: `pipx install yt-dlp`. Update it now and then (`yt-dlp -U`), because sites change often.
 
-The header shows whether each tool was found.
+Copies in a `bin` folder next to the app win over the ones on PATH. The header shows whether each tool was found.
 
 ## Build
 
